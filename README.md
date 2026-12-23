@@ -9,10 +9,11 @@ Terminal-based YouTube player using yt-dlp, mpv and fzf.
 - Interactive video quality selection
 - Resolution and FPS selection
 - Automatic best quality option
-- Automatic retry after YouTube HTTP 403
-- CPU usage overlay inside mpv
+- Quality menu reopens after HTTP 403 or playback errors
+- AV1 streams are excluded
+- CPU usage overlay (only in this player, not in other mpv sessions)
 - Live FPS display
-- 33ms OSD refresh interval
+- Overlay updates once per second and keeps other OSD messages visible
 - No distracting terminal playback status
 
 ## Requirements
@@ -20,7 +21,8 @@ Terminal-based YouTube player using yt-dlp, mpv and fzf.
 - Linux
 - Bash
 - mpv
-- yt-dlp
+- yt-dlp (keep it up to date)
+- [Deno](https://github.com/yt-dlp/yt-dlp/issues/15012) or another JavaScript runtime supported by yt-dlp
 - fzf
 
 ## Installation
@@ -28,7 +30,7 @@ Terminal-based YouTube player using yt-dlp, mpv and fzf.
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/youtube-mpv.git
+git clone https://github.com/petershaw23/youtube-mpv.git
 cd youtube-mpv
 ```
 
@@ -50,13 +52,13 @@ export PATH="$HOME/.local/bin:$PATH"
 Search YouTube:
 
 ```bash
-youtube2
+youtube
 ```
 
 Or search directly:
 
 ```bash
-youtube2 LGR retro computers
+youtube LGR retro computers
 ```
 
 Select a video and then choose the desired resolution and FPS.
