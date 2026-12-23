@@ -35,8 +35,8 @@ mkdir -p "$MPV_SCRIPT_DIR"
 # Dateien installieren
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-install -m 755 "$SCRIPT_DIR/youtube2.sh" \
-    "$INSTALL_DIR/youtube2"
+install -m 755 "$SCRIPT_DIR/youtube.sh" \
+    "$INSTALL_DIR/youtube"
 
 install -m 644 "$SCRIPT_DIR/cpu.lua" \
     "$MPV_SCRIPT_DIR/cpu.lua"
@@ -44,11 +44,11 @@ install -m 644 "$SCRIPT_DIR/cpu.lua" \
 echo
 echo "Installation erfolgreich!"
 echo
-echo "YouTube-Player: $INSTALL_DIR/youtube2"
+echo "YouTube-Player: $INSTALL_DIR/youtube"
 echo "mpv Lua:        $MPV_SCRIPT_DIR/cpu.lua"
 echo
 echo "Aufruf:"
-echo "youtube2"
+echo "youtube"
 echo
 echo "Falls ~/.local/bin nicht im PATH liegt:"
 echo 'export PATH="$HOME/.local/bin:$PATH"'
